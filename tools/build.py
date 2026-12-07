@@ -1,0 +1,311 @@
+import sys, pathlib
+out = pathlib.Path(sys.argv[1])
+REL = "https://github.com/Syedhunainshah233/usb-screen-mirror/releases/tag/latest"
+APK = "https://github.com/Syedhunainshah233/usb-screen-mirror/releases/download/latest/ScreenLink.apk"
+EXE = "https://github.com/Syedhunainshah233/usb-screen-mirror/releases/download/latest/ScreenLink.exe"
+EMAIL = "CONTACT_EMAIL_HERE"
+UPDATED = "December 7, 2026"
+ICON_ANDROID = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22A11.4 11.4 0 0012 8.1c-1.75 0-3.38.38-4.92 1.04L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>'
+ICON_WIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.1L21 21v-8.5h-9.5v7.1zm0-15.2v7.1H21V3l-9.5 1.4z"/></svg>'
+def ic(p): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
+
+def page(fname, title, desc, active, body):
+    nav = "".join(f'<a href="{h}"{" class=\"active\"" if h==active else ""}>{t}</a>' for h,t in
+        [("index.html","Home"),("index.html#features","Features"),("setup-guide.html","Setup Guide"),("index.html#download","Download"),("privacy-policy.html","Privacy Policy"),("terms.html","Terms")])
+    html = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="assets/logo.png">
+<meta name="theme-color" content="#1a5cff">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="ScreenLink logo"><span>Screen<b>Link</b></span></a>
+  <nav class="main">{nav}</nav>
+</div></header>
+{body}
+<footer class="site"><div class="wrap">
+  <div><strong style="color:#fff">ScreenLink - Mobile and Pc</strong><br>by Syed Tech Developers<br>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></div>
+  <div class="links"><a href="index.html">Home</a><a href="setup-guide.html">Setup Guide</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="{REL}">Download</a></div>
+  <div class="copy">&copy; 2026 Syed Tech Developers. All rights reserved.</div>
+</div></footer>
+</body>
+</html>
+'''
+    (out/fname).write_text(html)
+
+home = f'''
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="badges"><span class="badge">USB connection</span><span class="badge">Low delay</span><span class="badge">Free</span></div>
+    <h1>Play your phone games on your <span>PC</span>.</h1>
+    <p class="lead">ScreenLink shows your Android phone's screen on your Windows PC over a USB cable, and lets you control it with your mouse and keyboard. Big screen, smooth gameplay, about 30&ndash;60&nbsp;ms of delay.</p>
+    <div class="cta">
+      <a class="btn primary" href="{APK}">{ICON_ANDROID} Download for Android</a>
+      <a class="btn ghost" href="{EXE}">{ICON_WIN} Download for Windows</a>
+    </div>
+    <p class="note">New here? Follow the <a href="setup-guide.html">step-by-step setup guide</a>. Needs both apps: the Android app on your phone and the Windows app on your PC.</p>
+  </div>
+  <div class="art"><img src="assets/logo.png" alt="ScreenLink: phone screen shown on a laptop"></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>Why ScreenLink?</h2>
+  <p class="sub">Everything you need to play mobile games on a bigger screen, with real PC controls.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">{ic('<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h.01M10 12h4"/>')}</div><h3>USB, not Wi&#8209;Fi</h3><p>A cable connection is steadier and faster than wireless, so the picture doesn't lag or freeze.</p></div>
+    <div class="card"><div class="ic">{ic('<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>')}</div><h3>Very low delay</h3><p>Hardware video encoding and dropped old frames keep the delay around 30&ndash;60&nbsp;ms, so it never builds up.</p></div>
+    <div class="card"><div class="ic">{ic('<circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>')}</div><h3>Keyboard &amp; mouse aim</h3><p>Map any on&#8209;screen button to a key, move with W&nbsp;A&nbsp;S&nbsp;D, and aim the camera with your mouse.</p></div>
+    <div class="card"><div class="ic">{ic('<path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0"/><path d="M12 7v5l3 3"/>')}</div><h3>Up to 120 fps</h3><p>Matches your phone's real refresh rate: 60, 90 or 120 frames per second where supported.</p></div>
+    <div class="card"><div class="ic">{ic('<rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>')}</div><h3>No root needed</h3><p>Control works through USB debugging. Your phone stays as it is: no rooting, no hacks.</p></div>
+    <div class="card"><div class="ic">{ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>')}</div><h3>Private by design</h3><p>No account, no ads, no tracking. Your screen goes straight from your phone to your PC and nowhere else.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Set it up once, then just plug in and play. <a href="setup-guide.html">Full setup guide &rarr;</a></p>
+  <div class="steps">
+    <div class="step"><h3>Turn on USB debugging</h3><p>Settings &rarr; About phone &rarr; tap Build number 7 times. Then Developer options &rarr; USB debugging ON.</p></div>
+    <div class="step"><h3>Install the apps</h3><p>Install ScreenLink.apk on your phone and download ScreenLink.exe on your Windows PC.</p></div>
+    <div class="step"><h3>Plug in the cable</h3><p>Connect your phone with a USB cable and tap <b>Allow</b> on the USB debugging popup.</p></div>
+    <div class="step"><h3>Start playing</h3><p>Open ScreenLink.exe. Your phone screen appears on the PC. Press F2 to set up game keys.</p></div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <div class="download">
+    <h2>Download ScreenLink</h2>
+    <p>Free for Android phones and Windows PCs. Always the newest version.</p>
+    <div class="cta">
+      <a class="btn primary" href="{APK}">{ICON_ANDROID} Android app (.apk)</a>
+      <a class="btn ghost" href="{EXE}">{ICON_WIN} Windows app (.exe)</a>
+    </div>
+    <small>Or see all files on the <a href="{REL}" style="color:#fff">releases page</a>.</small>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Questions</h2>
+  <p class="sub">Quick answers to common questions.</p>
+  <div class="faq">
+    <details><summary>Does it work over Wi&#8209;Fi?</summary><p>No. ScreenLink uses a USB cable on purpose, because it gives a lower and steadier delay than wireless.</p></details>
+    <details><summary>Do I need to root my phone?</summary><p>No. Only USB debugging needs to be turned on in Developer options.</p></details>
+    <details><summary>Which PCs are supported?</summary><p>Windows PCs. On first run the PC app downloads Google's Android platform tools (adb) automatically if they are missing.</p></details>
+    <details><summary>Is my screen uploaded anywhere?</summary><p>No. The video only travels through the USB cable from your phone to your PC. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p></details>
+    <details><summary>Which games can I play?</summary><p>Any game on your phone. You choose which keyboard keys press which on&#8209;screen buttons, and the setup is saved separately for landscape and portrait.</p></details>
+  </div>
+</div></section>
+'''
+page("index.html","ScreenLink - Mobile and Pc | Play phone games on your PC",
+     "ScreenLink mirrors your Android phone screen to your Windows PC over USB with low delay, and lets you control games with keyboard and mouse.",
+     "index.html", home)
+
+privacy = f'''
+<div class="legal-hero"><div class="wrap"><h1>Privacy Policy</h1><p>ScreenLink - Mobile and Pc &middot; Last updated: {UPDATED}</p></div></div>
+<div class="wrap"><article class="legal">
+<div class="summary"><strong>In short:</strong> ScreenLink does not collect, store, sell or share any personal data. Your screen is sent only through the USB cable from your phone to your own PC. There are no accounts, no ads and no analytics.</div>
+
+<h2>1. Who we are</h2>
+<p>This Privacy Policy explains how the ScreenLink - Mobile and Pc Android app (package name <code>com.syedtechdevelopers.screenlink</code>) and its companion Windows app (together, the &ldquo;App&rdquo;) handle information. The App is developed by Syed Tech Developers (&ldquo;we&rdquo;, &ldquo;us&rdquo;).</p>
+
+<h2>2. Information we collect</h2>
+<p>We do not collect any personal information. The App has no sign&#8209;up, no login, no advertising SDKs, no analytics and no crash&#8209;reporting services. We do not have servers that receive data from the App.</p>
+
+<h2>3. Screen capture</h2>
+<p>The App's purpose is to show your phone's screen on your PC. To do this it captures your screen (using Android's screen capture feature, which asks for your permission, or through USB debugging that you turn on yourself). The captured video:</p>
+<ul>
+<li>is encoded on your phone and sent only to your own PC through the USB cable;</li>
+<li>is shown live on your PC and is not recorded or saved by the App;</li>
+<li>is never uploaded to the internet or sent to us or to any third party.</li>
+</ul>
+<p>While screen capture is active, anything visible on your phone (including notifications) is visible on your PC. You can stop it at any time from the App, from the notification, or by unplugging the cable.</p>
+
+<h2>4. Control of your phone</h2>
+<p>When you use your PC's keyboard and mouse to control your phone, these inputs are sent from your PC to your phone through the USB cable only. They are not stored or sent anywhere else.</p>
+
+<h2>5. Android permissions</h2>
+<ul>
+<li><strong>Internet:</strong> required by Android for the local connection between the phone app and the PC app. The App only listens on your phone's local address (127.0.0.1), which is reached through the USB cable. It does not connect to the internet.</li>
+<li><strong>Foreground service / media projection:</strong> to keep screen sharing running and show a notification while it is active.</li>
+<li><strong>Notifications:</strong> to show that screen sharing is on.</li>
+<li><strong>Wake lock:</strong> to keep the stream running while you play.</li>
+</ul>
+
+<h2>6. Data stored on your devices</h2>
+<p>The Windows app saves your settings (quality, frame rate) and your key mappings in a file on your own PC (in <code>%LOCALAPPDATA%\\ScreenLink</code>). This data stays on your PC and you can delete it at any time. On first run, if the Android platform tools (adb) are missing, the Windows app downloads them directly from Google's official server; that download is governed by Google's own terms and privacy policy.</p>
+
+<h2>7. Sharing of information</h2>
+<p>We do not sell, trade or share any information, because we do not collect any.</p>
+
+<h2>8. Children's privacy</h2>
+<p>The App does not knowingly collect any information from anyone, including children under 13.</p>
+
+<h2>9. Security</h2>
+<p>Because the stream and controls travel only over a direct USB connection to your own computer, they are not exposed to the internet. Only connect your phone to computers you trust, and allow USB debugging only for your own PC.</p>
+
+<h2>10. Changes to this policy</h2>
+<p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with a new &ldquo;Last updated&rdquo; date.</p>
+
+<h2>11. Contact us</h2>
+<p>If you have any questions about this Privacy Policy, contact Syed Tech Developers at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</article></div>
+'''
+page("privacy-policy.html","Privacy Policy | ScreenLink - Mobile and Pc",
+     "Privacy Policy for the ScreenLink - Mobile and Pc app by Syed Tech Developers.","privacy-policy.html",privacy)
+
+terms = f'''
+<div class="legal-hero"><div class="wrap"><h1>Terms &amp; Conditions</h1><p>ScreenLink - Mobile and Pc &middot; Last updated: {UPDATED}</p></div></div>
+<div class="wrap"><article class="legal">
+<p>These Terms &amp; Conditions (&ldquo;Terms&rdquo;) apply to the ScreenLink - Mobile and Pc Android app and its companion Windows app (together, the &ldquo;App&rdquo;), developed by Syed Tech Developers (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By downloading or using the App, you agree to these Terms. If you do not agree, please do not use the App.</p>
+
+<h2>1. What the App does</h2>
+<p>The App shows your Android phone's screen on your Windows PC over a USB cable and lets you control your phone using your PC's keyboard and mouse.</p>
+
+<h2>2. Licence to use</h2>
+<p>We give you a free, personal, non&#8209;exclusive and non&#8209;transferable licence to use the App on devices you own or are allowed to use. You may not sell, rent or redistribute the App as your own, or use the App's name or logo without our permission.</p>
+
+<h2>3. Your responsibilities</h2>
+<ul>
+<li>You must turn on USB debugging yourself. Only allow USB debugging for computers you own and trust.</li>
+<li>You are responsible for what is shown on your screen while it is shared, including private messages and notifications.</li>
+<li>You must not use the App for anything illegal, or to access or control a device without its owner's permission.</li>
+</ul>
+
+<h2>4. Games and third&#8209;party apps</h2>
+<p>Some games and apps have their own rules about using a keyboard, mouse or other input tools. It is your responsibility to follow the terms of any game or app you use with ScreenLink. We are not responsible for any warning, suspension or ban applied by a game or app developer.</p>
+
+<h2>5. Third&#8209;party tools</h2>
+<p>The Windows app uses Google's Android platform tools (adb), which it may download from Google on first run. Those tools are provided under Google's own terms.</p>
+
+<h2>6. Updates</h2>
+<p>We may update, change or stop offering the App or any of its features at any time, without notice.</p>
+
+<h2>7. No warranty</h2>
+<p>The App is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of any kind. We do not promise that the App will work on every phone or PC, be free of errors, or have a specific delay or frame rate.</p>
+
+<h2>8. Limitation of liability</h2>
+<p>To the fullest extent permitted by law, Syed Tech Developers is not liable for any loss of data, damage to devices, lost game progress, account bans or any other direct or indirect damage that comes from using or not being able to use the App.</p>
+
+<h2>9. Privacy</h2>
+<p>Your use of the App is also covered by our <a href="privacy-policy.html">Privacy Policy</a>. In short, we do not collect any personal data.</p>
+
+<h2>10. Changes to these Terms</h2>
+<p>We may update these Terms from time to time. Changes will be posted on this page with a new &ldquo;Last updated&rdquo; date. Using the App after changes means you accept the new Terms.</p>
+
+<h2>11. Contact us</h2>
+<p>If you have any questions about these Terms, contact Syed Tech Developers at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</article></div>
+'''
+page("terms.html","Terms & Conditions | ScreenLink - Mobile and Pc",
+     "Terms & Conditions for the ScreenLink - Mobile and Pc app by Syed Tech Developers.","terms.html",terms)
+
+YOUTUBE_ID = ""  # paste the YouTube video id here when the video is ready
+if YOUTUBE_ID:
+    video = f'<div class="video"><iframe src="https://www.youtube.com/embed/{YOUTUBE_ID}" title="ScreenLink full setup video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+else:
+    video = '<div class="video soon"><div>' + ic('<polygon points="6 4 20 12 6 20 6 4"/>') + '<strong>Full setup video coming soon</strong><span>A step-by-step YouTube video will be added here.</span></div></div>'
+
+guide = f'''
+<div class="legal-hero"><div class="wrap"><h1>Setup Guide</h1><p>Download and set up ScreenLink on your phone and PC, step by step. Takes about 5 minutes, only once.</p></div></div>
+<div class="wrap guide">
+
+<div class="toc card">
+  <strong>On this page</strong>
+  <a href="#video">1. Video guide</a>
+  <a href="#need">2. What you need</a>
+  <a href="#mobile">3. Mobile setup</a>
+  <a href="#pc">4. PC setup</a>
+  <a href="#connect">5. Connect and play</a>
+  <a href="#keys">6. Set up game controls</a>
+  <a href="#problems">7. Problems?</a>
+</div>
+
+<h2 id="video">1. Video guide</h2>
+{video}
+
+<h2 id="need">2. What you need</h2>
+<div class="grid">
+  <div class="card"><div class="ic">{ic('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')}</div><h3>Android phone</h3><p>Android 7.0 or newer.</p></div>
+  <div class="card"><div class="ic">{ic('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>')}</div><h3>Windows PC</h3><p>Windows 10 or 11 laptop or desktop.</p></div>
+  <div class="card"><div class="ic">{ic('<path d="M12 2v14M8 6l4-4 4 4M7 16h10v4H7z"/>')}</div><h3>USB data cable</h3><p>A cable that can transfer data (not a charge&#8209;only cable).</p></div>
+</div>
+
+<h2 id="mobile">3. Mobile setup</h2>
+<h3>Step 1: Download and install the Android app</h3>
+<ol>
+  <li>On your phone, tap <a class="btn primary small" href="{APK}">{ICON_ANDROID} Download ScreenLink.apk</a></li>
+  <li>When the download finishes, open <b>ScreenLink.apk</b> from your notifications or the <b>Downloads</b> folder.</li>
+  <li>If Android says <i>&ldquo;For your security, your phone is not allowed to install unknown apps&rdquo;</i>, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
+  <li>Tap <b>Install</b>, then <b>Done</b>.</li>
+</ol>
+<h3>Step 2: Turn on Developer options</h3>
+<ol>
+  <li>Open <b>Settings &rarr; About phone</b>.</li>
+  <li>Find <b>Build number</b> and tap it <b>7 times</b>. (On Xiaomi/Redmi/POCO it is <b>MIUI version</b> or <b>OS version</b>; on Samsung it is under <b>Software information</b>.)</li>
+  <li>Enter your PIN if asked. You will see <i>&ldquo;You are now a developer!&rdquo;</i></li>
+</ol>
+<h3>Step 3: Turn on USB debugging</h3>
+<ol>
+  <li>Go to <b>Settings &rarr; System &rarr; Developer options</b> (on some phones it is directly in Settings or under <b>Additional settings</b>).</li>
+  <li>Turn on <b>USB debugging</b> and tap <b>OK</b>.</li>
+  <li><b>Xiaomi / Redmi / POCO only:</b> also turn on <b>USB debugging (Security settings)</b>, otherwise mouse and keyboard control will not work.</li>
+</ol>
+
+<h2 id="pc">4. PC setup</h2>
+<h3>Step 1: Download the Windows app</h3>
+<ol>
+  <li>On your PC, click <a class="btn primary small" href="{EXE}">{ICON_WIN} Download ScreenLink.exe</a></li>
+  <li>Save it anywhere you like, for example your Desktop. Nothing needs to be installed: the .exe runs directly.</li>
+</ol>
+<h3>Step 2: First run</h3>
+<ol>
+  <li>Double&#8209;click <b>ScreenLink.exe</b>.</li>
+  <li>If Windows shows <i>&ldquo;Windows protected your PC&rdquo;</i>, click <b>More info</b> and then <b>Run anyway</b>. This appears because the app is new, not because it is unsafe.</li>
+  <li>On the very first run, the app downloads Google's Android platform tools (adb) automatically if your PC doesn't have them. Keep the internet on for this first time only.</li>
+</ol>
+
+<h2 id="connect">5. Connect and play</h2>
+<ol>
+  <li>Connect your phone to the PC with the USB cable.</li>
+  <li>On the phone, a popup <i>&ldquo;Allow USB debugging?&rdquo;</i> appears. Tick <b>Always allow from this computer</b> and tap <b>Allow</b>.</li>
+  <li>Open <b>ScreenLink.exe</b> on the PC. Your phone screen appears in the window within a few seconds.</li>
+  <li>Press <b>F11</b> for full screen and <b>Esc</b> to leave full screen.</li>
+</ol>
+<div class="tip"><strong>If the screen doesn't appear:</strong> open the ScreenLink app on your phone, pick a quality (Fast, HD or Full) and tap <b>Start</b>, then allow the screen capture permission. The PC app will connect automatically.</div>
+<p><b>Next time</b> you only need to plug in the cable and open ScreenLink.exe.</p>
+
+<h2 id="keys">6. Set up game controls</h2>
+<p><b>Basic mouse:</b> left click / drag = touch and swipe, right click = Back, middle click = Home.</p>
+<ol>
+  <li>Open your game on the phone, then press <b>F2</b> in the PC window to enter setup mode.</li>
+  <li>Click any on&#8209;screen button, then press a keyboard key (for example <b>Space</b>, <b>R</b>, <b>1</b>). That key now presses that button.</li>
+  <li>Click the <b>fire</b> button and press <b>F5</b> to put it on the left mouse button. Click the <b>scope</b> button and press <b>F6</b> to put it on the right mouse button.</li>
+  <li>Click the middle of the <b>joystick</b> and press <b>F3</b> to move with <b>W A S D</b>. Use <b>+</b> / <b>&minus;</b> to change the joystick size.</li>
+  <li>Click an empty area used to turn the camera and press <b>F4</b> for mouse aim.</li>
+  <li>Right&#8209;click a key to delete it. Use <b>[</b> / <b>]</b> to change aim speed.</li>
+  <li>Press <b>F2</b> again to save. Landscape and portrait setups are saved separately.</li>
+</ol>
+<p><b>While playing:</b> press <b>Ctrl</b> to turn mouse aim on or off. With aim on, the mouse is hidden, moving it turns the camera, and left/right click fire and scope.</p>
+
+<h2 id="problems">7. Problems?</h2>
+<div class="faq">
+  <details><summary>PC says no device found</summary><p>Check that USB debugging is ON, try another cable or USB port, and make sure you tapped <b>Allow</b> on the phone popup. Unlock your phone and reconnect the cable to see the popup again.</p></details>
+  <details><summary>Screen shows but mouse/keyboard does nothing</summary><p>On Xiaomi, Redmi and POCO phones, turn on <b>USB debugging (Security settings)</b> in Developer options, then reconnect.</p></details>
+  <details><summary>The picture lags</summary><p>Choose <b>Fast</b> quality in the phone app, use a USB 3 port and a good cable, and close other heavy apps on the PC.</p></details>
+  <details><summary>Windows blocked the .exe</summary><p>Click <b>More info &rarr; Run anyway</b>. If your antivirus removed it, download it again from the <a href="{REL}">releases page</a> and allow it.</p></details>
+  <details><summary>The &ldquo;Allow USB debugging?&rdquo; popup never appears</summary><p>In Developer options, tap <b>Revoke USB debugging authorizations</b>, then unplug and plug the cable in again with the phone unlocked. Set the USB mode to <b>File transfer</b> if asked.</p></details>
+</div>
+<p style="margin-top:24px">Still stuck? Email us at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</div>
+'''
+page("setup-guide.html","Setup Guide | ScreenLink - Mobile and Pc",
+     "Step-by-step guide to download and set up ScreenLink on your Android phone and Windows PC.","setup-guide.html",guide)
