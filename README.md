@@ -1,6 +1,6 @@
 # ScreenLink website
 
-Website for **ScreenLink - Mobile and Pc** by Syed Tech Developers, served with GitHub Pages.
+Website for **ScreenLink - Mobile and Pc** by SyedTechdevelopers, served with GitHub Pages.
 
 - `index.html`: home page
 - `setup-guide.html`: PC and mobile setup guide

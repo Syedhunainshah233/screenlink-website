@@ -33,9 +33,9 @@ def page(fname, title, desc, active, body):
 </div></header>
 {body}
 <footer class="site"><div class="wrap">
-  <div><strong style="color:#fff">ScreenLink - Mobile and Pc</strong><br>by Syed Tech Developers<br>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></div>
+  <div><strong style="color:#fff">ScreenLink - Mobile and Pc</strong><br>by SyedTechdevelopers<br>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></div>
   <div class="links"><a href="index.html">Home</a><a href="setup-guide.html">Setup Guide</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="{EXE}">Download for PC</a><a href="{APK}">Download for Android</a></div>
-  <div class="copy">&copy; 2026 Syed Tech Developers. All rights reserved.</div>
+  <div class="copy">&copy; 2026 SyedTechdevelopers</div>
 </div></footer>
 </body>
 </html>
@@ -113,26 +113,26 @@ page("index.html","ScreenLink - Mobile and Pc | Play phone games on your PC",
      "index.html", home)
 
 privacy = f'''
-<div class="legal-hero"><div class="wrap"><h1>Privacy Policy</h1><p>ScreenLink - Mobile and Pc &middot; Last updated: {UPDATED}</p></div></div>
+<div class="legal-hero"><div class="wrap"><h1>Privacy Policy</h1><p>ScreenLink - Mobile and Pc &middot; Effective date: {UPDATED}</p></div></div>
 <div class="wrap"><article class="legal">
-<div class="summary"><strong>In short:</strong> We (Syed Tech Developers) do not collect or store your personal data, and your screen is sent only through the USB cable to your own PC. The Android app shows ads from Google AdMob, and Google may collect some device data (such as your advertising ID) to show and measure ads, as explained below.</div>
+<div class="summary"><strong>In short:</strong> We (SyedTechdevelopers) do not collect or store your personal data, and your screen is sent only through the USB cable to your own PC. The Android app shows ads from Google AdMob, and Google may collect some device data (such as your advertising ID) to show and measure ads, as explained below.</div>
 
 <h2>1. Who we are</h2>
-<p>This Privacy Policy explains how the ScreenLink - Mobile and Pc Android app (package name <code>com.syedtechdevelopers.screenlink</code>) and its companion Windows app (together, the &ldquo;App&rdquo;) handle information. The App is developed by Syed Tech Developers (&ldquo;we&rdquo;, &ldquo;us&rdquo;).</p>
+<p>This Privacy Policy explains how the ScreenLink - Mobile and Pc Android app (package name <code>com.syedtechdevelopers.screenlink</code>) and its companion Windows app (together, the &ldquo;App&rdquo;) handle information. The App is developed by SyedTechdevelopers (&ldquo;we&rdquo;, &ldquo;us&rdquo;).</p>
 
 <h2>2. Information we collect</h2>
-<p>We do not collect any personal information ourselves. The App has no sign&#8209;up or login, and we do not run servers that receive data from the App. The only third&#8209;party service in the App is Google AdMob, described in section 3.</p>
+<p>We do not collect any personal information ourselves. The App has no sign&#8209;up or login, and we do not run servers that receive data from the App. The only third&#8209;party services in the App are Google AdMob and its mediation partners (including Unity Ads), described in section 3.</p>
 
-<h2>3. Advertising (Google AdMob)</h2>
-<p>The Android app is free and shows ads (app open ads and rewarded ads) provided by Google AdMob. When ads are loaded or shown, Google may collect and use information such as:</p>
+<h2>3. Advertising (Google AdMob and Unity Ads)</h2>
+<p>The Android app is free and shows ads (app open ads and rewarded ads) provided by Google AdMob and its mediation partners, including Unity Ads. When ads are loaded or shown, Google and Unity may collect and use information such as:</p>
 <ul>
 <li>your device's advertising ID (Android Advertising ID);</li>
 <li>device and app information (device model, operating system version, language, app version);</li>
 <li>IP address and approximate location derived from it;</li>
 <li>ad interaction data (which ads were shown, clicked or completed).</li>
 </ul>
-<p>Google uses this information to show ads, measure them, prevent fraud and, where you allow it, personalise ads. If you are in the European Economic Area, the UK or Switzerland, the App shows Google's consent message before personalised ads are used, and you can change your choice later. You can also reset or delete your advertising ID, or opt out of ads personalisation, in your phone's <b>Settings &rarr; Google &rarr; Ads</b> (or <b>Settings &rarr; Privacy &rarr; Ads</b>).</p>
-<p>Learn more in Google's policy: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from apps that use its services</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
+<p>They use this information to show ads, measure them, prevent fraud and, where you allow it, personalise ads. If you are in the European Economic Area, the UK or Switzerland, the App shows Google's consent message before personalised ads are used, and you can change your choice later. You can also reset or delete your advertising ID, or opt out of ads personalisation, in your phone's <b>Settings &rarr; Google &rarr; Ads</b> (or <b>Settings &rarr; Privacy &rarr; Ads</b>).</p>
+<p>Learn more: <a href="https://policies.google.com/technologies/ads" rel="noopener">How Google uses data for advertising</a>, <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from apps that use its services</a>, and the <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener">Unity Ads privacy policy</a>.</p>
 
 <h2>4. Screen capture</h2>
 <p>The App's purpose is to show your phone's screen on your PC. To do this it captures your screen (using Android's screen capture feature, which asks for your permission, or through USB debugging that you turn on yourself). The captured video:</p>
@@ -148,8 +148,8 @@ privacy = f'''
 
 <h2>6. Android permissions</h2>
 <ul>
-<li><strong>Internet and network state:</strong> used to load ads from Google AdMob, and by Android for the local connection between the phone app and the PC app. The screen stream only uses your phone's local address (127.0.0.1), reached through the USB cable, and is never sent over the internet.</li>
-<li><strong>Advertising ID (AD_ID):</strong> used by Google AdMob to show and measure ads, as described in section 3.</li>
+<li><strong>Internet and network state:</strong> used to load ads from Google AdMob and Unity Ads, and by Android for the local connection between the phone app and the PC app. The screen stream only uses your phone's local address (127.0.0.1), reached through the USB cable, and is never sent over the internet.</li>
+<li><strong>Advertising ID (AD_ID):</strong> used by Google AdMob and Unity Ads to show and measure ads, as described in section 3.</li>
 <li><strong>Foreground service / media projection:</strong> to keep screen sharing running and show a notification while it is active.</li>
 <li><strong>Notifications:</strong> to show that screen sharing is on.</li>
 <li><strong>Wake lock:</strong> to keep the stream running while you play.</li>
@@ -159,7 +159,7 @@ privacy = f'''
 <p>The Android app saves your unlock time (how long the PC connection stays unlocked) and your quality choice on your phone only. The Windows app saves your settings (quality, frame rate) and your key mappings in a file on your own PC (in <code>%LOCALAPPDATA%\\ScreenLink</code>). This data stays on your PC and you can delete it at any time. On first run, if the Android platform tools (adb) are missing, the Windows app downloads them directly from Google's official server; that download is governed by Google's own terms and privacy policy.</p>
 
 <h2>8. Sharing of information</h2>
-<p>We do not sell, trade or share any personal information. Information collected by Google AdMob is handled by Google under its own privacy policy.</p>
+<p>We do not sell, trade or share any personal information. Information collected by Google AdMob and Unity Ads is handled by them under their own privacy policies.</p>
 
 <h2>9. Children's privacy</h2>
 <p>The App is not directed at children under 13, and we do not knowingly collect personal information from children. If you believe a child has provided personal information through the App, contact us and we will help remove it.</p>
@@ -171,22 +171,22 @@ privacy = f'''
 <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with a new &ldquo;Last updated&rdquo; date.</p>
 
 <h2>12. Contact us</h2>
-<p>If you have any questions about this Privacy Policy, contact Syed Tech Developers at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>If you have any questions about this Privacy Policy, contact SyedTechdevelopers at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </article></div>
 '''
 page("privacy-policy.html","Privacy Policy | ScreenLink - Mobile and Pc",
-     "Privacy Policy for the ScreenLink - Mobile and Pc app by Syed Tech Developers.","privacy-policy.html",privacy)
+     "Privacy Policy for the ScreenLink - Mobile and Pc app by SyedTechdevelopers.","privacy-policy.html",privacy)
 
 terms = f'''
-<div class="legal-hero"><div class="wrap"><h1>Terms &amp; Conditions</h1><p>ScreenLink - Mobile and Pc &middot; Last updated: {UPDATED}</p></div></div>
+<div class="legal-hero"><div class="wrap"><h1>Terms &amp; Conditions</h1><p>ScreenLink - Mobile and Pc &middot; Effective date: {UPDATED}</p></div></div>
 <div class="wrap"><article class="legal">
-<p>These Terms &amp; Conditions (&ldquo;Terms&rdquo;) apply to the ScreenLink - Mobile and Pc Android app and its companion Windows app (together, the &ldquo;App&rdquo;), developed by Syed Tech Developers (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By downloading or using the App, you agree to these Terms. If you do not agree, please do not use the App.</p>
+<p>These Terms &amp; Conditions (&ldquo;Terms&rdquo;) apply to the ScreenLink - Mobile and Pc Android app and its companion Windows app (together, the &ldquo;App&rdquo;), developed by SyedTechdevelopers (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By downloading or using the App, you agree to these Terms. If you do not agree, please do not use the App.</p>
 
 <h2>1. What the App does</h2>
 <p>The App shows your Android phone's screen on your Windows PC over a USB cable and lets you control your phone using your PC's keyboard and mouse.</p>
 
 <h2>2. Ads and unlocking</h2>
-<p>The App is free and supported by ads from Google AdMob. To use the PC connection, you watch 2 short rewarded ads in the Android app, which unlocks the connection for 10 hours. You can watch more ads to add more time. Ad availability depends on Google, and we may change the number of ads, the unlock time or how ads are shown at any time. You must not use tools or tricks to skip, block or fake ads or the unlock.</p>
+<p>The App is free and supported by ads from Google AdMob and its mediation partners, including Unity Ads. To use the PC connection, you watch 2 short rewarded ads in the Android app, which unlocks the connection for 10 hours. You can watch more ads to add more time. Ad availability depends on Google, and we may change the number of ads, the unlock time or how ads are shown at any time. You must not use tools or tricks to skip, block or fake ads or the unlock.</p>
 
 <h2>3. Licence to use</h2>
 <p>We give you a free, personal, non&#8209;exclusive and non&#8209;transferable licence to use the App on devices you own or are allowed to use. You may not sell, rent or redistribute the App as your own, or use the App's name or logo without our permission.</p>
@@ -211,20 +211,20 @@ terms = f'''
 <p>The App is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of any kind. We do not promise that the App will work on every phone or PC, be free of errors, or have a specific delay or frame rate.</p>
 
 <h2>9. Limitation of liability</h2>
-<p>To the fullest extent permitted by law, Syed Tech Developers is not liable for any loss of data, damage to devices, lost game progress, account bans or any other direct or indirect damage that comes from using or not being able to use the App.</p>
+<p>To the fullest extent permitted by law, SyedTechdevelopers is not liable for any loss of data, damage to devices, lost game progress, account bans or any other direct or indirect damage that comes from using or not being able to use the App.</p>
 
 <h2>10. Privacy</h2>
-<p>Your use of the App is also covered by our <a href="privacy-policy.html">Privacy Policy</a>, which also explains how Google AdMob uses data to show ads.</p>
+<p>Your use of the App is also covered by our <a href="privacy-policy.html">Privacy Policy</a>, which also explains how Google AdMob and Unity Ads use data to show ads.</p>
 
 <h2>11. Changes to these Terms</h2>
 <p>We may update these Terms from time to time. Changes will be posted on this page with a new &ldquo;Last updated&rdquo; date. Using the App after changes means you accept the new Terms.</p>
 
 <h2>12. Contact us</h2>
-<p>If you have any questions about these Terms, contact Syed Tech Developers at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>If you have any questions about these Terms, contact SyedTechdevelopers at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </article></div>
 '''
 page("terms.html","Terms & Conditions | ScreenLink - Mobile and Pc",
-     "Terms & Conditions for the ScreenLink - Mobile and Pc app by Syed Tech Developers.","terms.html",terms)
+     "Terms & Conditions for the ScreenLink - Mobile and Pc app by SyedTechdevelopers.","terms.html",terms)
 
 VIDEOS = [("Mobile setup", "eU_AvkgZgaU"), ("PC setup", "2QI_f3PmCSA")]
 video = '<div class="videos">' + "".join(
