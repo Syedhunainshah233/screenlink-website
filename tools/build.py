@@ -65,6 +65,7 @@ home = f'''
     <div class="card"><div class="ic">{ic('<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>')}</div><h3>Very low delay</h3><p>Hardware video encoding and dropped old frames keep the delay around 30&ndash;60&nbsp;ms, so it never builds up.</p></div>
     <div class="card"><div class="ic">{ic('<circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>')}</div><h3>Keyboard &amp; mouse aim</h3><p>Map any on&#8209;screen button to a key, move with W&nbsp;A&nbsp;S&nbsp;D, and aim the camera with your mouse.</p></div>
     <div class="card"><div class="ic">{ic('<path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0"/><path d="M12 7v5l3 3"/>')}</div><h3>Up to 120 fps</h3><p>Matches your phone's real refresh rate: 60, 90 or 120 frames per second where supported.</p></div>
+    <div class="card"><div class="ic">{ic('<path d="M4 14v6h16v-6"/><path d="M12 3v12M7 10l5 5 5-5"/>')}</div><h3>File transfer over USB</h3><p>Drag files onto the PC window to send them to your phone, or send files from your phone to your PC with one tap.</p></div>
     <div class="card"><div class="ic">{ic('<rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>')}</div><h3>No root needed</h3><p>Control works through USB debugging. Your phone stays as it is: no rooting, no hacks.</p></div>
     <div class="card"><div class="ic">{ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>')}</div><h3>Your screen stays private</h3><p>No account needed. Your screen goes straight from your phone to your PC through the cable and is never uploaded.</p></div>
   </div>
@@ -102,6 +103,7 @@ home = f'''
     <details><summary>Do I need to root my phone?</summary><p>No. Only USB debugging needs to be turned on in Developer options.</p></details>
     <details><summary>Which PCs are supported?</summary><p>Windows PCs. On first run the PC app downloads Google's Android platform tools (adb) automatically if they are missing.</p></details>
     <details><summary>Is my screen uploaded anywhere?</summary><p>No. The video only travels through the USB cable from your phone to your PC. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p></details>
+    <details><summary>Can I send files between my PC and phone?</summary><p>Yes. Drag files onto the PC window to send them to your phone, or use <b>Send files to PC</b> in the app (or Share &rarr; Send to PC) to send files to your PC. Everything goes through the USB cable. See the <a href="setup-guide.html#files">setup guide</a>.</p></details>
     <details><summary>Which games can I play?</summary><p>Any game on your phone. You choose which keyboard keys press which on&#8209;screen buttons, and the setup is saved separately for landscape and portrait.</p></details>
   </div>
 </div></section>
@@ -242,7 +244,8 @@ guide = f'''
   <a href="#pc">4. PC setup</a>
   <a href="#connect">5. Connect and play</a>
   <a href="#keys">6. Set up game controls</a>
-  <a href="#problems">7. Problems?</a>
+  <a href="#files">7. Send files</a>
+  <a href="#problems">8. Problems?</a>
 </div>
 
 <h2 id="video">1. Video guide</h2>
@@ -299,6 +302,7 @@ guide = f'''
   <li>Press <b>F11</b> for full screen and <b>Esc</b> to leave full screen.</li>
 </ol>
 <div class="tip"><strong>If the screen doesn't appear:</strong> open the ScreenLink app on your phone, pick a quality (Fast, HD or Full) and tap <b>Start</b>, then allow the screen capture permission. The PC app will connect automatically.</div>
+<p>To pause mirroring, tap <b>Stop</b> in the phone app. Tap <b>Start</b> to continue.</p>
 <p><b>Next time</b> you only need to plug in the cable and open ScreenLink.exe. When your 10 hours are over, watch 2 more ads to unlock again.</p>
 
 <h2 id="keys">6. Set up game controls</h2>
@@ -314,7 +318,20 @@ guide = f'''
 </ol>
 <p><b>While playing:</b> press <b>Ctrl</b> to turn mouse aim on or off. With aim on, the mouse is hidden, moving it turns the camera, and left/right click fire and scope.</p>
 
-<h2 id="problems">7. Problems?</h2>
+<h2 id="files">7. Send files between PC and phone</h2>
+<p>While your phone is connected with the USB cable, you can move files both ways. No internet needed.</p>
+<h3>PC &rarr; phone</h3>
+<ol>
+  <li>Drag any file (photo, video, APK, document) from your PC and drop it onto the ScreenLink window.</li>
+  <li>The file is saved on your phone in <b>Download/ScreenLink</b>.</li>
+</ol>
+<h3>Phone &rarr; PC</h3>
+<ol>
+  <li>In the ScreenLink app, tap <b>Send files to PC</b> and pick your files. Or in any app (Gallery, Files&hellip;) tap <b>Share &rarr; Send to PC</b>.</li>
+  <li>The files appear on your PC in <b>Downloads\ScreenLink</b>. Press <b>F8</b> in the ScreenLink window to open that folder.</li>
+</ol>
+
+<h2 id="problems">8. Problems?</h2>
 <div class="faq">
   <details><summary>The app says &ldquo;Locked&rdquo;</summary><p>Tap <b>Watch ad</b> and watch 2 ads to the end. Keep the internet on so ads can load. If no ad is available, the app unlocks anyway.</p></details>
   <details><summary>PC says no device found</summary><p>Check that USB debugging is ON, try another cable or USB port, and make sure you tapped <b>Allow</b> on the phone popup. Unlock your phone and reconnect the cable to see the popup again.</p></details>
