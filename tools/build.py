@@ -34,7 +34,7 @@ def page(fname, title, desc, active, body):
 {body}
 <footer class="site"><div class="wrap">
   <div><strong style="color:#fff">ScreenLink - Mobile and Pc</strong><br>by Syed Tech Developers<br>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></div>
-  <div class="links"><a href="index.html">Home</a><a href="setup-guide.html">Setup Guide</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="{REL}">Download</a></div>
+  <div class="links"><a href="index.html">Home</a><a href="setup-guide.html">Setup Guide</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="{EXE}">Download for PC</a><a href="{APK}">Download for Android</a></div>
   <div class="copy">&copy; 2026 Syed Tech Developers. All rights reserved.</div>
 </div></footer>
 </body>
