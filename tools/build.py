@@ -118,7 +118,7 @@ privacy = f'''
 <div class="summary"><strong>In short:</strong> We (SyedTechdevelopers) do not collect or store your personal data, and your screen is sent only through the USB cable to your own PC. The Android app shows ads from Google AdMob, and Google may collect some device data (such as your advertising ID) to show and measure ads, as explained below.</div>
 
 <h2>1. Who we are</h2>
-<p>This Privacy Policy explains how the ScreenLink - Mobile and Pc Android app (package name <code>com.syedtechdevelopers.screenlink</code>) and its companion Windows app (together, the &ldquo;App&rdquo;) handle information. The App is developed by SyedTechdevelopers (&ldquo;we&rdquo;, &ldquo;us&rdquo;).</p>
+<p>This Privacy Policy explains how the ScreenLink - Mobile and Pc Android app (package name <code>com.syedtechdevelopers.screenlinkpc</code>) and its companion Windows app (together, the &ldquo;App&rdquo;) handle information. The App is developed by SyedTechdevelopers (&ldquo;we&rdquo;, &ldquo;us&rdquo;).</p>
 
 <h2>2. Information we collect</h2>
 <p>We do not collect any personal information ourselves. The App has no sign&#8209;up or login, and we do not run servers that receive data from the App. The only third&#8209;party services in the App are Google AdMob and its mediation partners (including Unity Ads), described in section 3.</p>
