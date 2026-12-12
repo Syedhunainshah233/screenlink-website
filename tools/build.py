@@ -73,7 +73,7 @@ home = f'''
 
 <section class="alt" id="how"><div class="wrap">
   <h2>How it works</h2>
-  <p class="sub">Set it up once, then just plug in and play. <a href="setup-guide.html">Full setup guide &rarr;</a></p>
+  <p class="sub">Set it up once, then just plug in and play. <a href="setup-guide.html">Full setup guide &rarr;</a> &middot; <a href="setup-guide.html#video">Watch the videos &rarr;</a></p>
   <div class="steps">
     <div class="step"><h3>Turn on USB debugging</h3><p>Settings &rarr; About phone &rarr; tap Build number 7 times. Then Developer options &rarr; USB debugging ON.</p></div>
     <div class="step"><h3>Install the apps</h3><p>Install ScreenLink.apk on your phone and download ScreenLink.exe on your Windows PC.</p></div>
@@ -226,11 +226,10 @@ terms = f'''
 page("terms.html","Terms & Conditions | ScreenLink - Mobile and Pc",
      "Terms & Conditions for the ScreenLink - Mobile and Pc app by Syed Tech Developers.","terms.html",terms)
 
-YOUTUBE_ID = ""  # paste the YouTube video id here when the video is ready
-if YOUTUBE_ID:
-    video = f'<div class="video"><iframe src="https://www.youtube.com/embed/{YOUTUBE_ID}" title="ScreenLink full setup video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
-else:
-    video = '<div class="video soon"><div>' + ic('<polygon points="6 4 20 12 6 20 6 4"/>') + '<strong>Full setup video coming soon</strong><span>A step-by-step YouTube video will be added here.</span></div></div>'
+VIDEOS = [("Mobile setup", "eU_AvkgZgaU"), ("PC setup", "2QI_f3PmCSA")]
+video = '<div class="videos">' + "".join(
+    f'<div><h3>{name}</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="ScreenLink {name.lower()} video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+    f'<p><a href="https://youtu.be/{vid}" rel="noopener">Watch on YouTube</a></p></div>' for name, vid in VIDEOS) + '</div>'
 
 guide = f'''
 <div class="legal-hero"><div class="wrap"><h1>Setup Guide</h1><p>Download and set up ScreenLink on your phone and PC, step by step. Takes about 5 minutes, only once.</p></div></div>
@@ -238,7 +237,7 @@ guide = f'''
 
 <div class="toc card">
   <strong>On this page</strong>
-  <a href="#video">1. Video guide</a>
+  <a href="#video">1. Video guides</a>
   <a href="#need">2. What you need</a>
   <a href="#mobile">3. Mobile setup</a>
   <a href="#pc">4. PC setup</a>
@@ -248,7 +247,7 @@ guide = f'''
   <a href="#problems">8. Problems?</a>
 </div>
 
-<h2 id="video">1. Video guide</h2>
+<h2 id="video">1. Video guides</h2>
 {video}
 
 <h2 id="need">2. What you need</h2>

@@ -126,3 +126,7 @@ footer.site .copy{width:100%;border-top:1px solid #222a52;padding-top:18px;margi
 .video.soon svg{width:56px;height:56px}
 .video.soon span{color:#dbe6ff}
 @media (max-width:900px){.guide .grid{grid-template-columns:1fr}}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.videos h3{margin:0 0 10px}
+.videos p{margin:8px 0 0;font-weight:600}
+@media (max-width:900px){.videos{grid-template-columns:1fr}}
