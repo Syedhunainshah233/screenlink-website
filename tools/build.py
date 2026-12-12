@@ -3,7 +3,7 @@ out = pathlib.Path(sys.argv[1])
 REL = "https://github.com/Syedhunainshah233/usb-screen-mirror/releases/tag/latest"
 APK = "downloads/ScreenLink.apk"
 EXE = "downloads/ScreenLink.exe"
-EMAIL = "CONTACT_EMAIL_HERE"
+EMAIL = "syedhunainshah120@gmail.com"
 UPDATED = "December 12, 2026"
 ICON_ANDROID = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22A11.4 11.4 0 0012 8.1c-1.75 0-3.38.38-4.92 1.04L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>'
 ICON_WIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.1L21 21v-8.5h-9.5v7.1zm0-15.2v7.1H21V3l-9.5 1.4z"/></svg>'
