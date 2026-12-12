@@ -1,8 +1,8 @@
 import sys, pathlib
 out = pathlib.Path(sys.argv[1])
 REL = "https://github.com/Syedhunainshah233/usb-screen-mirror/releases/tag/latest"
-APK = "https://github.com/Syedhunainshah233/usb-screen-mirror/releases/download/latest/ScreenLink.apk"
-EXE = "https://github.com/Syedhunainshah233/usb-screen-mirror/releases/download/latest/ScreenLink.exe"
+APK = "downloads/ScreenLink.apk"
+EXE = "downloads/ScreenLink.exe"
 EMAIL = "CONTACT_EMAIL_HERE"
 UPDATED = "December 12, 2026"
 ICON_ANDROID = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22A11.4 11.4 0 0012 8.1c-1.75 0-3.38.38-4.92 1.04L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>'
@@ -89,7 +89,7 @@ home = f'''
       <a class="btn primary" href="{APK}">{ICON_ANDROID} Android app (.apk)</a>
       <a class="btn ghost" href="{EXE}">{ICON_WIN} Windows app (.exe)</a>
     </div>
-    <small>Or see all files on the <a href="{REL}" style="color:#fff">releases page</a>.</small>
+    <small>Android app: 6.5 MB &middot; Windows app: 54 MB</small>
   </div>
 </div></section>
 
@@ -319,7 +319,7 @@ guide = f'''
   <details><summary>PC says no device found</summary><p>Check that USB debugging is ON, try another cable or USB port, and make sure you tapped <b>Allow</b> on the phone popup. Unlock your phone and reconnect the cable to see the popup again.</p></details>
   <details><summary>Screen shows but mouse/keyboard does nothing</summary><p>On Xiaomi, Redmi and POCO phones, turn on <b>USB debugging (Security settings)</b> in Developer options, then reconnect.</p></details>
   <details><summary>The picture lags</summary><p>Choose <b>Fast</b> quality in the phone app, use a USB 3 port and a good cable, and close other heavy apps on the PC.</p></details>
-  <details><summary>Windows blocked the .exe</summary><p>Click <b>More info &rarr; Run anyway</b>. If your antivirus removed it, download it again from the <a href="{REL}">releases page</a> and allow it.</p></details>
+  <details><summary>Windows blocked the .exe</summary><p>Click <b>More info &rarr; Run anyway</b>. If your antivirus removed it, <a href="{EXE}">download it again</a> and allow it.</p></details>
   <details><summary>The &ldquo;Allow USB debugging?&rdquo; popup never appears</summary><p>In Developer options, tap <b>Revoke USB debugging authorizations</b>, then unplug and plug the cable in again with the phone unlocked. Set the USB mode to <b>File transfer</b> if asked.</p></details>
 </div>
 <p style="margin-top:24px">Still stuck? Email us at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
